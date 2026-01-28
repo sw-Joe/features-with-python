@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Result</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/@picocss/pico@latest/css/pico.min.css"
+    />
+  </head>
+  <body>
+    <main class="container">
+      <hr />
+      <br />
+      <pre>
+        　
+              ██╗ ██████╗ ██████╗ ███████╗ ██████╗██████╗  █████╗ ██████╗ ██████╗ ███████╗██████╗ 
+              ██║██╔═══██╗██╔══██╗██╔════╝██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔══██╗██╔════╝██╔══██╗
+              ██║██║   ██║██████╔╝███████╗██║     ██████╔╝███████║██████╔╝██████╔╝█████╗  ██████╔╝
+         ██   ██║██║   ██║██╔══██╗╚════██║██║     ██╔══██╗██╔══██║██╔═══╝ ██╔═══╝ ██╔══╝  ██╔══██╗
+         ╚█████╔╝╚██████╔╝██████╔╝███████║╚██████╗██║  ██║██║  ██║██║     ██║     ███████╗██║  ██║
+          ╚════╝  ╚═════╝ ╚═════╝ ╚══════╝ ╚═════╝╚═╝  ╚═╝╚═╝  ╚═╝╚═╝     ╚═╝     ╚══════╝╚═╝  ╚═╝
+      </pre>
+      <form action="/search">
+        <h3>Type PROGRAMMING LANGUAGE what you are looking for the job .</h3>
+        <hr />
+        <br />
+        <hr />
+        <br />
+        <div>
+          <h4>This is what you looking for : {{keyword}}</h4>
+          <a target="_blank" href="/export?keyword={{keyword}}">EXPORT!</a>
+        </div>
+      </form>
+    </main>
+    <div>
+      <table role="grid">
+        <thead>
+          <th><b>title</b></th>
+          <th><b>company</b></th>
+          <th><b>location</b></th>
+          <th><b>jobtype</b></th>
+          <th><b>elapsed</b></th>
+          <th><b>apply</b></th>
+          <th><b>salary</b></th>
+          <th><b>tag</b></th>
+          <th><b>verified</b></th>
+          <th><b>closed</b></th>
+        </thead>
+        <tbody>
+          <figure>
+            {% for jobset in remoteok %}
+            <tr>
+              <td>{{jobset.title}}</td>
+              <td>{{jobset.company}}</td>
+              <td>{{jobset.location}}</td>
+              <td>{{jobset.jobtype}}</td>
+              <td>{{jobset.elapsed_time}}</td>
+              <td>
+                <a href="{{jobset.apply_link}}" target="_blank"
+                  >{{jobset.apply_link}}</a
+                >
+              </td>
+              <td>{{jobset.salary}}</td>
+              <td>{{jobset.tag}}</td>
+              <td>{{jobset.verified}}</td>
+              <td>{{jobset.closed}}</td>
+            </tr>
+            {% endfor %}
+          </figure>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
